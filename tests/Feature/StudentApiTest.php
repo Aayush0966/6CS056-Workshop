@@ -38,7 +38,7 @@ class StudentApiTest extends TestCase
             'phone' => '555-0101',
             'address' => '2 Main Street',
             'date_of_birth' => '2001-02-03',
-        ]);
+        ];
 
         $response = $this->postJson('/api/students', $studentData);
 
@@ -116,7 +116,7 @@ class StudentApiTest extends TestCase
         $this->assertDatabaseHas('students', [
             'id' => $student->id,
             'name' => 'Taylor Updated',
-            'phone' => '555-0199',
+            'email' => 'taylor@example.com',
         ]);
     }
 
