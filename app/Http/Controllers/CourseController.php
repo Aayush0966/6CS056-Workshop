@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
@@ -61,5 +62,19 @@ class CourseController extends Controller
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
+    }
+
+    public function search(Request $request)
+    {
+        $search = $request->query('search', '');
+
+        $courses = Course::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->get();
+
+        return response()->json($courses);
     }
 }
